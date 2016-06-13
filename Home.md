@@ -1,6 +1,6 @@
 # Kit Integration Development
 
-This guide is meant for integration partners who would like add their own SDK or functionality to the mParticle platform. mParticle integrates with dozens of partners in the mobile app ecosystem, and each integration is unique. Whereas most integration are via our Firehose API, or developed internally for the server-side, the mParticle mobile SDKs are designed to be extensible in the form of ["kits"](https://github.com/mParticle/mparticle-apple-sdk#get-the-sdk) for client-side integrations.
+This guide is meant for integration partners who would like add their own SDK or functionality to the mParticle platform. mParticle integrates with dozens of partners in the mobile app ecosystem, and each integration is unique. Whereas most integrations are via our Firehose API, or developed internally for the server-side, the mParticle mobile SDKs are designed to be extensible in the form of ["kits"](https://github.com/mParticle/mparticle-apple-sdk#get-the-sdk) for client-side integrations.
 
 ### Kit Overview
 
@@ -52,7 +52,7 @@ Pod::Spec.new do |s|
                        DESC
 
     s.source           = { :git => "https://github.com/mparticle-integrations/mparticle-apple-integration-companyname.git", :tag => s.version.to_s }
-    s.ios.source_files      = 'mParticle-CompanyName/*.{h,m,mm}'
+    s.ios.source_files = 'mParticle-CompanyName/*.{h,m,mm}'
     s.ios.dependency 'CompanyName', '9.9.9'
 end
 ```
@@ -64,6 +64,51 @@ Inside **MPKitCompanyName.m** (now renamed) you will need to enter your kit code
 }
 ```
 
-Kit codes are unique and are your identification with mParticle services.
+> Kit codes are unique and are your identification with mParticle services.
 
-[MPKitProtocol.h](https://github.com/mParticle/mparticle-apple-sdk/blob/master/mParticle-Apple-SDK/Kits/MPKitProtocol.h)
+Next we have three method with a barebones implementation:
+
+1. The **initialization** method
+2. The **start** method
+3. The **kit instance** method
+
+Let's take a look at each one of them beginning with the kit initialization method:
+
+```objective-c
+- (nonnull instancetype)initWithConfiguration:(nonnull NSDictionary *)configuration startImmediately:(BOOL)startImmediately
+```
+
+In this method the kit receives a dictionary containing all the information it needs to initialize itself. Its contents vary from kit-to-kit, however it contains all the configuration users entered server-side; information such as: API Key, parameters, etc.
+
+The method also receives a flag parameter `startImmediately` telling whether the kit should start immediately inside the `init` method or if should delay initialization until the core SDK collects the `launchOptions` dictionary from `application:didFinishLaunchingWithOptions:` and calls the kit `start` method.
+
+This brings us to the `start` method.
+
+```objective-c
+- (void)start
+```
+
+Here your kit is initialized and a notification is broadcast informing listeners that the kit is available for use.
+
+The last on on the list is the kit instance method.
+
+```objective-c
+- (id const)kitInstance
+```
+
+If your SDK has an instance that can be returned to developers, here is the place to do it. However, if your SDK is based on class methods, please return nil.
+
+The remainder of **MPKitCompanyName.m** contains a series of method implementation that are commented out. Those methods are called by the core SDK when forwarding data to kits. Uncomment the ones applicable to your SDK and implement them. Note that the methods are required to return an execution status object containing whether it ran successfully and the number of forward counts. See [MPKitExecStatus.h](https://github.com/mParticle/mparticle-apple-sdk/blob/master/mParticle-Apple-SDK/Kits/MPKitExecStatus.h) for more details.
+
+The complete list of available methods that are called from the core SDK and can implemented by kits can be found at: [MPKitProtocol.h](https://github.com/mParticle/mparticle-apple-sdk/blob/master/mParticle-Apple-SDK/Kits/MPKitProtocol.h)
+
+### Submitting a Kit
+
+1. Create a public fork of the [Example Integration Kit](https://github.com/mParticle/mparticle-apple-integration-example)
+2. Obtain a kit code from mParticle to uniquely identify your kit integration
+3. Once you've completed development, submit a pull request to merge into the example.
+4. When ready, an mParticle engineer will create a new repository for your kit and push the code there.
+
+### Support
+
+Questions? Have an issue? Give us a shout at <support@mparticle.com>
