@@ -1,5 +1,3 @@
-# Kit Integration Development
-
 This guide is meant for integration partners who would like add their own SDK or functionality to the mParticle platform. mParticle integrates with dozens of partners in the mobile app ecosystem, and each integration is unique. Whereas most integrations are via our Firehose API, or developed internally for the server-side, the mParticle mobile SDKs are designed to be extensible in the form of ["kits"](https://github.com/mParticle/mparticle-apple-sdk#get-the-sdk) for client-side integrations.
 
 ### Kit Overview
