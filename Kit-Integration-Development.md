@@ -12,7 +12,7 @@ At runtime, the Core SDKs will receive configuration from the mParticle server, 
 
 mParticle provides a sample repository that you can fork and make your own, and then submit for review. To get started, fork, clone, or download the code. If you'd like to iterate in private, you can push your code to a private repository and work with the mParticle partnerships and engineering team to get your code reviewed.
 
-Get the example kit implementation [here](https://github.com/mParticle/mparticle-apple-integration-example)
+Get the example kit implementation [here](https://github.com/mparticle-integrations/mparticle-apple-integration-example)
 
 ### Implementation
 
@@ -102,7 +102,7 @@ The complete list of available methods that are called from the core SDK and can
 
 ### Submitting a Kit
 
-1. Create a public fork of the [Example Integration Kit](https://github.com/mParticle/mparticle-apple-integration-example)
+1. Create a public fork of the [Example Integration Kit](https://github.com/mparticle-integrations/mparticle-apple-integration-example)
 2. Obtain a kit code from mParticle to uniquely identify your kit integration
 3. Once you've completed development, submit a pull request to merge into the example.
 4. When ready, an mParticle engineer will create a new repository for your kit and push the code there.
